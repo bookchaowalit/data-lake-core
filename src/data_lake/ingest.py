@@ -29,13 +29,13 @@ from typing import Any
 
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from data_lake.parquet import (  # type: ignore
+    from data_lake.parquet import (
         BRONZE_COLUMNS,
         ParquetUnavailable,
         write_bronze_parquet,
     )
-    from data_lake.storage import ObjectNotFound, ObjectStore, StorageError  # type: ignore
-    from data_lake.iceberg import IcebergUnavailable  # type: ignore
+    from data_lake.storage import ObjectNotFound, ObjectStore, StorageError
+    from data_lake.iceberg import IcebergUnavailable
 else:
     from .parquet import BRONZE_COLUMNS, ParquetUnavailable, write_bronze_parquet
     from .storage import ObjectNotFound, ObjectStore, StorageError
@@ -43,7 +43,7 @@ else:
 
 
 try:
-    from _env import PROJECT_ROOT  # type: ignore
+    from _env import PROJECT_ROOT  # type: ignore[import-not-found]
 except ImportError:
     PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
